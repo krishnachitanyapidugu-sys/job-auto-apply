@@ -1,0 +1,69 @@
+{
+  "_comment": "Example data for a fictional person. Replace everything with your own real facts. The generator never adds anything that isn't in this file.",
+  "person": {
+    "name": "Alex Example",
+    "email": "alex.example@example.com",
+    "phone": "+91 90000 00000",
+    "city": "Bengaluru",
+    "links": ["https://linkedin.com/in/alex-example", "https://alex-example.dev"]
+  },
+  "experience": [
+    {"company": "Acme Software", "title": "Software Engineer (Backend + AI)", "location": "Bengaluru", "dates": "07/2023 – Present"}
+  ],
+  "projects": {
+    "platform": {
+      "title": "Multi-tenant SaaS Platform, 20+ Customers",
+      "stack": "Python, FastAPI, PostgreSQL, Redis, Celery, Docker",
+      "bullets": {
+        "arch": "Designed the <b>backend architecture</b> of a <b>multi-tenant platform</b>: async FastAPI services with REST APIs for jobs, scheduling and reporting.",
+        "queue": "Built <b>queue-based execution</b> with <b>Celery and Redis</b>, running parallel jobs in isolated Docker containers.",
+        "auth": "Implemented <b>authentication, authorization and tenant isolation</b>.",
+        "obs": "Added <b>structured logging, tracing and monitoring</b> with retries and failure recovery."
+      }
+    },
+    "pipeline": {
+      "title": "Analytics Data Pipeline",
+      "stack": "Python, Kafka, PySpark, AWS (S3, Lambda)",
+      "bullets": {
+        "pipe": "Built <b>real-time (Kafka) and batch (PySpark)</b> pipelines on an S3 data lake with schema checks and duplicate detection.",
+        "sql": "Tuned <b>SQL and indexes</b> over large historical datasets."
+      }
+    },
+    "rag": {
+      "title": "Document Q&amp;A Assistant (RAG)",
+      "stack": "Python, LangChain, PostgreSQL + pgvector",
+      "bullets": {
+        "main": "Built a <b>RAG backend</b> (chunking, embeddings, pgvector search) with answers grounded in retrieved passages."
+      }
+    }
+  },
+  "skills": {
+    "py": ["Backend &amp; Languages", "Python (asyncio), FastAPI, Django, Celery, REST API design, SQL, TypeScript"],
+    "db": ["Databases", "PostgreSQL (indexing, query tuning), pgvector, Redis, MongoDB"],
+    "ai": ["GenAI &amp; Agents", "LLM APIs, LangChain, LangGraph, tool calling, RAG"],
+    "data": ["Data Engineering", "Kafka, PySpark, ETL, AWS Glue / Lambda, Pandas"],
+    "cloud": ["Cloud &amp; DevOps", "AWS, Docker, Kubernetes, CI/CD, Linux"],
+    "obs": ["Reliability", "Logging, tracing, monitoring &amp; alerting, root-cause analysis"]
+  },
+  "leadership": "<b>Team:</b> code reviews, mentoring junior developers, Agile / Scrum with product and data teams.",
+  "extra_sections": [
+    {"heading": "Certifications", "items": ["Example Cloud Fundamentals Certification"]}
+  ],
+  "education": [
+    {"degree": "B.Tech, Computer Science", "school": "Example Institute of Technology", "dates": "2019 – 2023"}
+  ],
+  "variants": {
+    "Backend": {
+      "tag": "Backend Engineer | Python · FastAPI · PostgreSQL · Redis · AWS",
+      "summary": "Backend engineer with 2+ years building <b>scalable APIs, async services and data pipelines</b>. Designed a <b>multi-tenant platform</b> used by 20+ customers and built Kafka / PySpark pipelines on AWS.",
+      "skills": ["py", "db", "cloud", "data", "obs", "ai"],
+      "order": [["platform", ["arch", "queue", "auth", "obs"]], ["pipeline", ["pipe", "sql"]], ["rag", ["main"]]]
+    },
+    "AIEngineer": {
+      "tag": "AI Engineer | Python · LLM Agents · RAG · LangChain · FastAPI",
+      "summary": "Engineer with 2+ years shipping <b>LLM features in production</b>: a RAG assistant on pgvector and agent workflows on a multi-tenant FastAPI platform.",
+      "skills": ["ai", "py", "db", "cloud", "obs", "data"],
+      "order": [["rag", ["main"]], ["platform", ["arch", "obs", "queue"]], ["pipeline", ["pipe"]]]
+    }
+  }
+}

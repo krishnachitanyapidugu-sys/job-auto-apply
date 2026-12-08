@@ -1,0 +1,10 @@
+# personal data: never commit
+scripts/state/
+state/
+*.pdf
+application-profile.md
+resume_bank.json
+job-alerts/
+job-matches.md
+__pycache__/
+*.pyc
