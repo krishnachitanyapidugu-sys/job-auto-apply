@@ -1,4 +1,4 @@
-# job-auto-apply: a Claude Code skill for job hunting
+﻿# job-auto-apply: a Claude Code skill for job hunting
 
 A **Claude Code skill** that turns Claude into a job-application assistant:
 
@@ -15,10 +15,10 @@ You stay in control. The daily alert **only reports**. Claude applies when you s
 - legal agreements.
 
 ```
-2 PM  ┌──────────────┐   numbered list   ┌──────────┐  "apply 3, 6"  ┌───────────────────────────┐
- ───▶ │ job_alert.py │ ────────────────▶ │   you    │ ─────────────▶ │ Claude: tailor resume →   │
-      │ + digest     │  latest.md        └──────────┘                │ fill form → submit → log  │
-      └──────────────┘                                              └───────────────────────────┘
+2 PM  â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”   numbered list   â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”  "apply 3, 6"  â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+ â”€â”€â”€â–¶ â”‚ job_alert.py â”‚ â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â–¶ â”‚   you    â”‚ â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â–¶ â”‚ Claude: tailor resume â†’   â”‚
+      â”‚ + digest     â”‚  latest.md        â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜                â”‚ fill form â†’ submit â†’ log  â”‚
+      â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜                                              â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
 ```
 
 ---
@@ -30,14 +30,14 @@ You stay in control. The daily alert **only reports**. Claude applies when you s
 | [Claude Code](https://claude.com/claude-code) (desktop app or CLI) | Runs the skill |
 | **Claude in Chrome** extension, connected | Fills forms in *your* signed-in Chrome (LinkedIn etc.) |
 | Python 3.9+ with `pip install reportlab pypdf requests` | Resume PDFs + job feed |
-| A **scheduled task** (Claude desktop app → Scheduled, or `/schedule`) | Optional, for the daily alert |
+| A **scheduled task** (Claude desktop app â†’ Scheduled, or `/schedule`) | Optional, for the daily alert |
 
 ## Setup (about 10 minutes)
 
 ### 1. Install the skill
 
 ```bash
-git clone https://github.com/<you>/job-auto-apply ~/.claude/skills/job-auto-apply
+git clone https://github.com/krishnachitanyapidugu-sys/job-auto-apply ~/.claude/skills/job-auto-apply
 pip install reportlab pypdf requests
 ```
 
@@ -58,13 +58,13 @@ Then fill them with **your real details**:
 - **`application-profile.md`**: contact details, notice period, CTC, education, work authorization and standard screening answers. Claude adds new answers here as you give them, so it never asks twice.
 - **`resume_bank.json`**: your experience, projects (each bullet has a short key), skills and education. The `variants` entries are per-company tailorings: tag line, summary, skill order, and which projects and bullets to show.
 
-> 💡 Easiest path: give Claude your existing resume PDF and say *"fill resume_bank.json and application-profile.md from this"*. Then review what it wrote.
+> ðŸ’¡ Easiest path: give Claude your existing resume PDF and say *"fill resume_bank.json and application-profile.md from this"*. Then review what it wrote.
 
 Test the resume build:
 
 ```bash
 python ~/.claude/skills/job-auto-apply/scripts/build_resumes.py ~/Desktop/resumes
-# → ~/Desktop/resumes/Resume_Backend.pdf, Resume_AIEngineer.pdf
+# â†’ ~/Desktop/resumes/Resume_Backend.pdf, Resume_AIEngineer.pdf
 ```
 
 The script uses Segoe UI on Windows, DejaVu on Linux, and Helvetica otherwise.
@@ -75,7 +75,7 @@ Install **Claude in Chrome**, connect it to Claude Code, and **sign in to Linked
 
 ### 4. (Optional) Daily job alert
 
-`scripts/job_alert.py` reads the public [JobFound](https://jobfound.org) Atom feed. The filters are at the top of the file: stack keywords, title regexes, blacklisted titles (senior, lead…), maximum years (`MAX_YEARS_EXCLUSIVE`) and good locations. **Edit them for your profile.** It remembers jobs it has already shown in `scripts/state/` (or `$JOB_ALERT_STATE`).
+`scripts/job_alert.py` reads the public [JobFound](https://jobfound.org) Atom feed. The filters are at the top of the file: stack keywords, title regexes, blacklisted titles (senior, leadâ€¦), maximum years (`MAX_YEARS_EXCLUSIVE`) and good locations. **Edit them for your profile.** It remembers jobs it has already shown in `scripts/state/` (or `$JOB_ALERT_STATE`).
 
 Try it once:
 
@@ -84,7 +84,7 @@ python ~/.claude/skills/job-auto-apply/scripts/job_alert.py
 python ~/.claude/skills/job-auto-apply/scripts/alert_digest.py ~/.claude/skills/job-auto-apply/scripts/state/last_matches.json ~/Desktop/resumes/job-alerts
 ```
 
-Then schedule it. In the Claude desktop app, open **Scheduled → New task**, set a daily time such as 2 PM, and paste the prompt from [`templates/daily-job-alert.prompt.md`](templates/daily-job-alert.prompt.md), with `<SKILL>` and `<PROFILE>` replaced by your paths. Local scheduled tasks run only while the app is open and the computer is awake; a missed run happens at the next launch.
+Then schedule it. In the Claude desktop app, open **Scheduled â†’ New task**, set a daily time such as 2 PM, and paste the prompt from [`templates/daily-job-alert.prompt.md`](templates/daily-job-alert.prompt.md), with `<SKILL>` and `<PROFILE>` replaced by your paths. Local scheduled tasks run only while the app is open and the computer is awake; a missed run happens at the next launch.
 
 ## Using it
 
@@ -99,21 +99,21 @@ Then schedule it. In the Claude desktop app, open **Scheduled → New task**, se
 
 At the end Claude reports three groups:
 
-- ✅ submitted (confirmed);
-- ⏳ waiting on you, with the exact step (captcha, code, password, address);
-- ❌ not applied, and why.
+- âœ… submitted (confirmed);
+- â³ waiting on you, with the exact step (captcha, code, password, address);
+- âŒ not applied, and why.
 
 ## How it works
 
 ```
 job-auto-apply/
-├── SKILL.md                      # the workflow Claude follows (rules, steps, hand-offs)
-├── references/form-playbook.md   # per-ATS form mechanics and traps (LinkedIn, Greenhouse, Rippling, Keka, Amazon, select2, shadow DOM...)
-├── scripts/
-│   ├── build_resumes.py          # resume_bank.json → tailored 2-page PDFs (reportlab)
-│   ├── job_alert.py              # JobFound feed → filtered, de-duplicated matches
-│   └── alert_digest.py           # matches → numbered job-alerts/latest.md
-└── templates/                    # example profile, resume bank, scheduled-task prompt
+â”œâ”€â”€ SKILL.md                      # the workflow Claude follows (rules, steps, hand-offs)
+â”œâ”€â”€ references/form-playbook.md   # per-ATS form mechanics and traps (LinkedIn, Greenhouse, Rippling, Keka, Amazon, select2, shadow DOM...)
+â”œâ”€â”€ scripts/
+â”‚   â”œâ”€â”€ build_resumes.py          # resume_bank.json â†’ tailored 2-page PDFs (reportlab)
+â”‚   â”œâ”€â”€ job_alert.py              # JobFound feed â†’ filtered, de-duplicated matches
+â”‚   â””â”€â”€ alert_digest.py           # matches â†’ numbered job-alerts/latest.md
+â””â”€â”€ templates/                    # example profile, resume bank, scheduled-task prompt
 ```
 
 Techniques from `form-playbook.md` worth knowing:
